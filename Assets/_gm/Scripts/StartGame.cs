@@ -49,7 +49,8 @@ public class StartGame : MonoBehaviour
     public void OnReplayButtonClicked()
     {
         EventManager.GameStarted?.Invoke();
-        // ابتدا توپ و پدل را فعال و ریست می‌کنیم
+        
+        //Resetting the ball and heart
         if (gameManager != null)
         {
             gameManager.ball.gameObject.SetActive(true);
@@ -57,11 +58,10 @@ public class StartGame : MonoBehaviour
             gameManager.Paddel.ResetPaddle();
             gameManager.Paddel.gameObject.SetActive(true);
 
-            // شروع بازی
             gameManager.OnGameStarted();
         }
 
-        // حالا پنل‌ها را مدیریت می‌کنیم
+        // Manage paddles
         if (menuPanel != null)
             menuPanel.SetActive(false);
 

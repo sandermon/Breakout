@@ -54,7 +54,7 @@ public class GamePlayManager : MonoBehaviour
     {
         if (gameStarted && audioSource.isPlaying && headTransform != null)
         {
-            // حرکت بالا و پایین سر
+            // Move the head up and down
             float offset = Mathf.Sin(Time.time * headSpeed) * headAmplitude;
             headTransform.localPosition = headStartPos + Vector2.up * offset;
         }
@@ -163,18 +163,17 @@ public class GamePlayManager : MonoBehaviour
     {
         gameStarted = false;
 
-        // توقف بازی
         ball.gameObject.SetActive(false);
         Paddel.gameObject.SetActive(false);
         brickSpawner.gameObject.SetActive(false);
 
-        // پخش صدای ویکتوری
+  
         audioSource.Stop();
         if (victorySource != null) victorySource.Play();
 
         headTransform.gameObject.SetActive(false);
 
-        // تغییر تصویر آدمک
+  
         if (playImage != null && victoryImage != null)
         {
                 playImage.gameObject.SetActive(false);

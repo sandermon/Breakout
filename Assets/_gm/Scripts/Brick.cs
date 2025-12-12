@@ -15,7 +15,7 @@ public class Brick : MonoBehaviour
             health--;
             if (health <= 0)
             {
-                GetComponent<Collider2D>().enabled = false; // stop further collisions
+                GetComponent<Collider2D>().enabled = false;
                 EventManager.OnBrickDestroyed?.Invoke(this);
                 Destroy(gameObject);
             }
